@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine hobi ? ❤️</title>
+    <style>
+        body { 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background-color: #ffe5ec; 
+            font-family: sans-serif; 
+            overflow: hidden; 
+            transition: background 0.8s ease; /* Smooth transition to purple */
+        }
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 30px; 
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); 
+            text-align: center; 
+            width: 90%; 
+            max-width: 400px; 
+            z-index: 10; 
+        }
+        h1 { color: #ff4d6d; }
+        img { width: 100%; border-radius: 20px; margin-bottom: 20px; }
+        .btn-group { display: flex; justify-content: center; gap: 20px; }
+        button { 
+            padding: 15px 30px; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s; 
+        }
+        #yesBtn { background: #ff4d6d; color: white; }
+        #noBtn { background: #eee; color: #888; position: relative; }
+
+        /* Heart Animation */
+        .heart {
+            position: fixed;
+            top: -10%;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 id="question">Will you be my Valentine selomti? 🥺</h1>
+        <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW9idm56emZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm5wu6LAAog/giphy.gif">
+        <div class="btn-group">
+            <button id="yesBtn">Yes! 😍</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainGif = document.getElementById('mainGif');
+        const question = document.getElementById('question');
+
+        // Dodge logic for the No button
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Yes button logic
+        yesBtn.addEventListener('click', () => {
+            // Update Text
+            question.innerHTML = "kanbghiiiiiik selomti ❤️ you will always be the first and last option !";
+            
+            // Background to Purple
+            document.body.style.backgroundColor = "#b39ddb"; 
+
+            // Switch to your Milk & Mocha GIF
+            mainGif.src = "https://media.giphy.com/media/IzXiddo2twMmdmU8Lv/giphy.gif";
+
+            // Hide buttons
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+
+            // Start the heart shower
+            setInterval(createHeart, 300);
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
